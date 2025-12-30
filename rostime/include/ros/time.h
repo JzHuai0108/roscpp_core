@@ -121,7 +121,10 @@ namespace ros
   /*********************************************************************
    ** Time Classes
    *********************************************************************/
-
+  // Forward declarations
+  class Time;
+  class WallTime;
+  class SteadyTime;
   /**
    * \brief Base class for Time implementations.  Provides storage, common functions and operator overloads.
    * This should not need to be used directly.
@@ -165,6 +168,24 @@ namespace ros
     static const T ZERO; //!< Zero (invalid) time
     static const T UNINITIALIZED; //!< Uninitialized time
   };
+
+  // Explicit specialization declarations for Time
+  template<> const Time TimeBase<Time, Duration>::MAX;
+  template<> const Time TimeBase<Time, Duration>::MIN;
+  template<> const Time TimeBase<Time, Duration>::ZERO;
+  template<> const Time TimeBase<Time, Duration>::UNINITIALIZED;
+
+  // Explicit specialization declarations for WallTime
+  template<> const WallTime TimeBase<WallTime, WallDuration>::MAX;
+  template<> const WallTime TimeBase<WallTime, WallDuration>::MIN;
+  template<> const WallTime TimeBase<WallTime, WallDuration>::ZERO;
+  template<> const WallTime TimeBase<WallTime, WallDuration>::UNINITIALIZED;
+
+  // Explicit specialization declarations for SteadyTime
+  template<> const SteadyTime TimeBase<SteadyTime, WallDuration>::MAX;
+  template<> const SteadyTime TimeBase<SteadyTime, WallDuration>::MIN;
+  template<> const SteadyTime TimeBase<SteadyTime, WallDuration>::ZERO;
+  template<> const SteadyTime TimeBase<SteadyTime, WallDuration>::UNINITIALIZED;
 
   /**
    * \brief Time representation.  May either represent wall clock time or ROS clock time.
@@ -221,10 +242,10 @@ namespace ros
 
   extern ROSTIME_DECL const Time TIME_MAX;
   extern ROSTIME_DECL const Time TIME_MIN;
-  template<> const Time TimeBase<Time, Duration>::MAX;
-  template<> const Time TimeBase<Time, Duration>::MIN;
-  template<> const Time TimeBase<Time, Duration>::ZERO;
-  template<> const Time TimeBase<Time, Duration>::UNINITIALIZED;
+  // template<> const Time TimeBase<Time, Duration>::MAX;
+  // template<> const Time TimeBase<Time, Duration>::MIN;
+  // template<> const Time TimeBase<Time, Duration>::ZERO;
+  // template<> const Time TimeBase<Time, Duration>::UNINITIALIZED;
 
   /**
    * \brief Time representation.  Always wall-clock time.
@@ -258,10 +279,10 @@ namespace ros
     static bool isSystemTime() { return true; }
   };
   
-  template<> const WallTime TimeBase<WallTime, WallDuration>::MAX;
-  template<> const WallTime TimeBase<WallTime, WallDuration>::MIN;
-  template<> const WallTime TimeBase<WallTime, WallDuration>::ZERO;
-  template<> const WallTime TimeBase<WallTime, WallDuration>::UNINITIALIZED;
+  // template<> const WallTime TimeBase<WallTime, WallDuration>::MAX;
+  // template<> const WallTime TimeBase<WallTime, WallDuration>::MIN;
+  // template<> const WallTime TimeBase<WallTime, WallDuration>::ZERO;
+  // template<> const WallTime TimeBase<WallTime, WallDuration>::UNINITIALIZED;
   
   /**
    * \brief Time representation.  Always steady-clock time.
@@ -297,10 +318,10 @@ namespace ros
       static bool isSystemTime() { return true; }
   };
 
-  template<> const SteadyTime TimeBase<SteadyTime, WallDuration>::MAX;
-  template<> const SteadyTime TimeBase<SteadyTime, WallDuration>::MIN;
-  template<> const SteadyTime TimeBase<SteadyTime, WallDuration>::ZERO;
-  template<> const SteadyTime TimeBase<SteadyTime, WallDuration>::UNINITIALIZED;
+  // template<> const SteadyTime TimeBase<SteadyTime, WallDuration>::MAX;
+  // template<> const SteadyTime TimeBase<SteadyTime, WallDuration>::MIN;
+  // template<> const SteadyTime TimeBase<SteadyTime, WallDuration>::ZERO;
+  // template<> const SteadyTime TimeBase<SteadyTime, WallDuration>::UNINITIALIZED;
 
   ROSTIME_DECL std::ostream &operator <<(std::ostream &os, const Time &rhs);
   ROSTIME_DECL std::ostream &operator <<(std::ostream &os, const WallTime &rhs);

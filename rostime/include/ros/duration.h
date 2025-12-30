@@ -64,6 +64,10 @@ namespace ros
 ROSTIME_DECL void normalizeSecNSecSigned(int64_t& sec, int64_t& nsec);
 ROSTIME_DECL void normalizeSecNSecSigned(int32_t& sec, int32_t& nsec);
 
+// Forward declarations
+class Duration;
+class WallDuration;
+
 /**
  * \brief Base class for Duration implementations.  Provides storage, common functions and operator overloads.
  * This should not need to be used directly.
@@ -107,6 +111,30 @@ public:
   static const T NANOSECOND; //!< One nanosecond duration
 };
 
+// Explicit specialization declarations for Duration
+template<> const Duration DurationBase<Duration>::MAX;
+template<> const Duration DurationBase<Duration>::MIN;
+template<> const Duration DurationBase<Duration>::ZERO;
+template<> const Duration DurationBase<Duration>::DAY;
+template<> const Duration DurationBase<Duration>::HOUR;
+template<> const Duration DurationBase<Duration>::MINUTE;
+template<> const Duration DurationBase<Duration>::SECOND;
+template<> const Duration DurationBase<Duration>::MILLISECOND;
+template<> const Duration DurationBase<Duration>::MICROSECOND;
+template<> const Duration DurationBase<Duration>::NANOSECOND;
+
+// Explicit specialization declarations for WallDuration
+template<> const WallDuration DurationBase<WallDuration>::MAX;
+template<> const WallDuration DurationBase<WallDuration>::MIN;
+template<> const WallDuration DurationBase<WallDuration>::ZERO;
+template<> const WallDuration DurationBase<WallDuration>::DAY;
+template<> const WallDuration DurationBase<WallDuration>::HOUR;
+template<> const WallDuration DurationBase<WallDuration>::MINUTE;
+template<> const WallDuration DurationBase<WallDuration>::SECOND;
+template<> const WallDuration DurationBase<WallDuration>::MILLISECOND;
+template<> const WallDuration DurationBase<WallDuration>::MICROSECOND;
+template<> const WallDuration DurationBase<WallDuration>::NANOSECOND;
+
 class Rate;
 
 /**
@@ -136,16 +164,16 @@ public:
 
 extern ROSTIME_DECL const Duration DURATION_MAX;
 extern ROSTIME_DECL const Duration DURATION_MIN;
-template<> const Duration DurationBase<Duration>::MAX;
-template<> const Duration DurationBase<Duration>::MIN;
-template<> const Duration DurationBase<Duration>::ZERO;
-template<> const Duration DurationBase<Duration>::DAY;
-template<> const Duration DurationBase<Duration>::HOUR;
-template<> const Duration DurationBase<Duration>::MINUTE;
-template<> const Duration DurationBase<Duration>::SECOND;
-template<> const Duration DurationBase<Duration>::MILLISECOND;
-template<> const Duration DurationBase<Duration>::MICROSECOND;
-template<> const Duration DurationBase<Duration>::NANOSECOND;
+// template<> const Duration DurationBase<Duration>::MAX;
+// template<> const Duration DurationBase<Duration>::MIN;
+// template<> const Duration DurationBase<Duration>::ZERO;
+// template<> const Duration DurationBase<Duration>::DAY;
+// template<> const Duration DurationBase<Duration>::HOUR;
+// template<> const Duration DurationBase<Duration>::MINUTE;
+// template<> const Duration DurationBase<Duration>::SECOND;
+// template<> const Duration DurationBase<Duration>::MILLISECOND;
+// template<> const Duration DurationBase<Duration>::MICROSECOND;
+// template<> const Duration DurationBase<Duration>::NANOSECOND;
 
 /**
  * \brief Duration representation for use with the WallTime class.
@@ -172,16 +200,16 @@ public:
   bool sleep() const;
 };
 
-template<> const WallDuration DurationBase<WallDuration>::MAX;
-template<> const WallDuration DurationBase<WallDuration>::MIN;
-template<> const WallDuration DurationBase<WallDuration>::ZERO;
-template<> const WallDuration DurationBase<WallDuration>::DAY;
-template<> const WallDuration DurationBase<WallDuration>::HOUR;
-template<> const WallDuration DurationBase<WallDuration>::MINUTE;
-template<> const WallDuration DurationBase<WallDuration>::SECOND;
-template<> const WallDuration DurationBase<WallDuration>::MILLISECOND;
-template<> const WallDuration DurationBase<WallDuration>::MICROSECOND;
-template<> const WallDuration DurationBase<WallDuration>::NANOSECOND;
+// template<> const WallDuration DurationBase<WallDuration>::MAX;
+// template<> const WallDuration DurationBase<WallDuration>::MIN;
+// template<> const WallDuration DurationBase<WallDuration>::ZERO;
+// template<> const WallDuration DurationBase<WallDuration>::DAY;
+// template<> const WallDuration DurationBase<WallDuration>::HOUR;
+// template<> const WallDuration DurationBase<WallDuration>::MINUTE;
+// template<> const WallDuration DurationBase<WallDuration>::SECOND;
+// template<> const WallDuration DurationBase<WallDuration>::MILLISECOND;
+// template<> const WallDuration DurationBase<WallDuration>::MICROSECOND;
+// template<> const WallDuration DurationBase<WallDuration>::NANOSECOND;
 
 ROSTIME_DECL std::ostream &operator <<(std::ostream &os, const Duration &rhs);
 ROSTIME_DECL std::ostream &operator <<(std::ostream &os, const WallDuration &rhs);
